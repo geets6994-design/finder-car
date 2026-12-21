@@ -1,0 +1,16 @@
+name: Publier l'APK
+on:
+  push:
+    branches: [main]
+    paths: ['apk/**', '.github/workflows/publier.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v1.0.${{ github.run_number }}" apk/CLGY-Origami.apk --title "CLGY Origami 1.0.${{ github.run_number }}" --notes "Télécharge CLGY-Origami.apk, ouvre-le et accepte l'installation." --latest

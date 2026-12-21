@@ -1,0 +1,2 @@
+<resources><color name="fond">#E2EBE7</color><color name="ai">#2A4A7F</color>
+<style name="T" parent="android:Theme.Material.Light.NoActionBar"><item name="android:windowBackground">@color/fond</item><item name="android:statusBarColor">@color/fond</item><item name="android:navigationBarColor">@color/fond</item><item name="android:windowLightStatusBar">true</item><item name="android:colorAccent">@color/ai</item></style></resources>

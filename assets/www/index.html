@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#E2EBE7"><title>CLGY Origami</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></symbol>
+<symbol id="i-replay" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1L5 9M5 4v5h5"/></symbol><symbol id="i-say" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.4"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.6 4.6L19 7.5"/></symbol>
+</defs></svg>
+
+<main id="home" class="screen on">
+  <header><b class="logo">CLGY Origami</b><button class="ic" data-go="regles" aria-label="Réglages"><svg><use href="#i-set"/></svg></button></header>
+  <section class="hero"><canvas id="heroCv" aria-hidden="true"></canvas></section>
+  <form id="ask"><label for="q">Que veux-tu plier ?</label><div class="field"><input id="q" autocomplete="off" autocapitalize="none" enterkeyhint="go" maxlength="40" placeholder="une grenouille"><button type="button" class="ic clr" id="clr" aria-label="Effacer" hidden><svg><use href="#i-x"/></svg></button></div>
+    <div class="lv" id="lv" role="radiogroup" aria-label="Niveau de difficulté"></div>
+    <p id="hint" aria-live="polite"></p>
+    <button class="go" id="goBtn"></button><button type="button" class="link" id="aiBtn" hidden></button></form>
+  <h2>Tous les modèles</h2><div class="shelf" id="shelf"></div>
+</main>
+
+<main id="fiche" class="screen"><header><button class="ic" data-back aria-label="Retour"><svg><use href="#i-back"/></svg></button></header>
+  <section class="hero big"><canvas id="ficheCv" aria-hidden="true"></canvas></section>
+  <div class="ftxt"><h1 id="fName"></h1><p id="fMeta"></p><p id="fNeed" class="need"></p></div>
+  <div class="foot"><button class="go" id="camBtn"><svg><use href="#i-cam"/></svg>Plier avec la caméra</button><button class="alt" id="noCam">Plier sans caméra</button></div></main>
+
+<main id="plier" class="screen"><section class="stage" id="stage"><video id="vid" playsinline muted autoplay></video><canvas id="ov"></canvas><canvas id="big"></canvas>
+    <div class="top"><button class="ic glass" id="quit" aria-label="Quitter"><svg><use href="#i-x"/></svg></button><div class="count" id="count"></div><button class="ic glass" id="voiceBtn" aria-label="Répéter la consigne"><svg><use href="#i-say"/></svg></button></div>
+    <div class="pill" id="pill" role="status"></div></section>
+  <section class="panel"><div class="bar"><i id="bar"></i></div><div class="row"><canvas id="mini" aria-hidden="true"></canvas><p id="say" aria-live="assertive"></p></div>
+    <div class="btns"><button class="ic" id="prev" aria-label="Étape précédente"><svg><use href="#i-back"/></svg></button><button class="go" id="next">C’est plié</button><button class="ic" id="again" aria-label="Revoir le geste"><svg><use href="#i-replay"/></svg></button></div></section></main>
+
+<main id="fini" class="screen"><section class="hero big"><canvas id="finCv" aria-hidden="true"></canvas><canvas id="petals" aria-hidden="true"></canvas></section><div class="ftxt"><h1 id="finT"></h1><p id="finP"></p></div><div class="foot"><button class="go" id="finHome">Plier autre chose</button><button class="alt" id="finAgain">Recommencer</button></div></main>
+
+<main id="regles" class="screen"><header><button class="ic" data-back aria-label="Retour"><svg><use href="#i-back"/></svg></button><h1>Réglages</h1></header>
+  <div class="opts"><label>Sons<input type="checkbox" data-k="son"></label><label>Musique de koto<input type="checkbox" data-k="musique"></label><label>Voix qui guide<input type="checkbox" data-k="voix"></label></div>
+  <h2>IA</h2><p class="txt" id="aiState"></p><button class="alt" id="aiCode"></button><h2>Crédits</h2><p class="txt">Sons : Freesound, domaine public (CC0). Police : Zen Maru Gothic. Un projet CLGY Games.</p></main>
+
+<dialog id="dlg"><form method="dialog" id="dForm"><h2 id="dT"></h2><p id="dP"></p><input id="dI" autocomplete="off" autocapitalize="none" hidden><p class="err" id="dE" role="alert"></p><button class="go" id="dOk" value="ok"></button><button class="alt" id="dNo" value="no" formnovalidate></button></form></dialog>
+<div id="work" hidden><canvas id="workCv"></canvas><p id="workT"></p></div>
+<script src="engine.js"></script><script src="models.js"></script><script src="vision.js"></script><script src="guide.js"></script><script src="draw.js"></script><script src="pliage.js"></script><script src="audio.js"></script><script src="app.js"></script>
+</body></html>
